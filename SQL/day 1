@@ -1,0 +1,92 @@
+
+-- ==========================================
+-- DAY 1: SQL  PREPARATION
+-- Topic: SQL Fundamentals
+-- Database: practice
+-- ==========================================
+
+
+-- 1. CREATE DATABASE
+
+CREATE DATABASE practice;
+
+
+-- 2. SELECT DATABASE
+
+USE practice;
+
+
+-- 3. CREATE TABLE
+
+CREATE TABLE students (
+    id INT PRIMARY KEY,
+    name VARCHAR(50),
+    department VARCHAR(30),
+    cgpa DECIMAL(3,2)
+);
+
+
+-- 4. INSERT STUDENT RECORDS
+
+INSERT INTO students (id, name, department, cgpa)
+VALUES
+(1, 'Arun', 'CSE', 8.50),
+(2, 'Priya', 'AIDS', 9.20),
+(3, 'Rahul', 'ECE', 8.10),
+(4, 'Sneha', 'AIDS', 9.50),
+(5, 'Kavin', 'IT', 8.80);
+
+
+-- 5. DISPLAY ALL STUDENT RECORDS
+
+SELECT * FROM students;
+
+
+-- 6. DISPLAY ONLY STUDENT NAMES
+
+SELECT name FROM students;
+
+
+-- 7. DISPLAY STUDENTS WITH CGPA GREATER THAN 9
+
+SELECT name FROM students
+WHERE cgpa > 9;
+
+
+-- 8. DISPLAY STUDENTS IN DESCENDING CGPA ORDER
+
+SELECT name FROM students
+ORDER BY cgpa DESC;
+
+
+-- 9. DISPLAY STUDENTS FROM AIDS DEPARTMENT
+
+SELECT name FROM students
+WHERE department = 'AIDS';
+
+
+-- 10. DISPLAY STUDENTS WITH CGPA BETWEEN 8 AND 9
+
+SELECT name FROM students
+WHERE cgpa > 8 AND cgpa < 9;
+
+
+-- 11. DISPLAY STUDENT WITH HIGHEST CGPA
+
+SELECT name FROM students
+ORDER BY cgpa DESC
+LIMIT 1;
+
+
+-- 12. DISPLAY TOP 2 STUDENTS WITH CGPA ABOVE 8.5
+
+SELECT name, department, cgpa
+FROM students
+WHERE cgpa > 8.5
+ORDER BY cgpa DESC
+LIMIT 2;
+
+
+-- ==========================================
+-- END OF DAY 1 SQL PRACTICE
+-- ==========================================
